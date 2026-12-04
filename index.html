@@ -40,7 +40,7 @@ svg.ring{width:100%;max-width:360px;display:block;margin:0 auto;overflow:visible
 .seg{cursor:pointer;transition:transform .25s ease;outline:none}
 .seg path{transition:filter .2s}
 .seg:focus-visible path{stroke:var(--navy);stroke-width:3}
-.seg text{font-family:var(--sans);font-weight:700;font-size:10px;pointer-events:none}
+.seg text{font-family:var(--sans);font-weight:700;font-size:8px;pointer-events:none}
 .panel{background:#fff;border-left:5px solid var(--gold);border-radius:6px 14px 14px 6px;padding:16px 18px 18px;margin:8px 0 0;box-shadow:0 1px 0 rgba(11,31,68,.08)}
 .panel h3{font-family:var(--serif);font-size:1.35rem;margin:0 0 4px}
 .panel .t{font-weight:700;margin:0 0 8px;font-size:.98rem}
@@ -175,7 +175,7 @@ var SEC=[
   t:"Todos los días, de 16:00 a 19:00 h",
   b:"<p>Aprende haciendo, con talleres como <i>Competencias de desarrollo para actuarios</i>.</p>"},
  {k:"Feria del empleo",a:90,c:"#C9A24B",f:"#0B1F44",l:["Feria","del empleo"],
-  t:"Viernes 12 de febrero, de 15:00 a 18:00 h",
+  t:"Viernes 12 de febrero, de 14:00 a 18:00 h",
   b:"<p>Conoce empresas líderes del sector y platica con ellas. Para estudiantes y egresados de Actuaría.</p><p>¿Representas a una empresa? <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSesITsegbhxkJHGvXfiA14gAYbFPGb7-FcRSW3G-ISgvjyzUA/viewform?usp=header\" target=\"_blank\" rel=\"noopener\">Regístrala aquí</a> antes del 1 de febrero.</p>"},
  {k:"Ceremonia conmemorativa",a:180,c:"#475569",f:"#fff",l:["Ceremonia","conmemorativa"],
   t:"Fecha y hora por confirmar",
@@ -197,7 +197,7 @@ SEC.forEach(function(s,i){
 });
 function choose(i){
   SEC.forEach(function(s,j){var rad=(s.a+45)*Math.PI/180;s.g.style.transform=j===i?"translate("+(9*Math.sin(rad)).toFixed(1)+"px,"+(-9*Math.cos(rad)).toFixed(1)+"px)":"none"});
-  var s=SEC[i];panel.style.borderLeftColor=s.c==="#0B1F44"?"#C9A24B":s.c;
+  var s=SEC[i];panel.style.borderLeftColor=s.c;
   panel.innerHTML="<h3>"+s.k+"</h3><p class=\"t\">"+s.t+"</p>"+s.b+"<p style=\"font-size:.82rem;margin-top:8px\">Programa sujeto a cambios.</p>";
 }
 choose(0);
