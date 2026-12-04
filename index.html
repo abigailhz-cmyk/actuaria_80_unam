@@ -220,8 +220,7 @@ var SCHEDULE=[
  {id:"t10",day:"2027-02-10",from:"16:00",to:"19:00",type:"Taller",title:"Talleres",note:"Temas por confirmar.",ok:false},
  {id:"t11",day:"2027-02-11",from:"16:00",to:"19:00",type:"Taller",title:"Talleres",note:"Temas por confirmar.",ok:false},
  {id:"t12",day:"2027-02-12",from:"16:00",to:"19:00",type:"Taller",title:"Talleres",note:"Temas por confirmar.",ok:false},
- {id:"f12",day:"2027-02-12",from:"15:00",to:"18:00",type:"Feria",title:"Feria del empleo",note:"Empresas del sector para estudiantes y egresados.",ok:true},
- {id:"ce",day:null,from:"",to:"",type:"Ceremonia",title:"Ceremonia conmemorativa",note:"Fecha y hora por confirmar.",ok:false}
+ {id:"f12",day:"2027-02-12",from:"15:00",to:"18:00",type:"Feria",title:"Feria del empleo",note:"Empresas del sector para estudiantes y egresados.",ok:true}
 ];
 
 // ====== EDITA AQUÍ: LÍNEA DEL TIEMPO ======
@@ -266,7 +265,6 @@ function selected(){return SCHEDULE.filter(function(s){return mine[s.id]}).sort(
 function renderSch(){
   var h="",hasT=SCHEDULE.some(function(s){return!s.day});
   DAYS.forEach(function(d){h+='<button type="button" data-day="'+d[0]+'" aria-pressed="'+(cur===d[0])+'">'+d[1]+" "+d[2]+"</button>"});
-  if(hasT)h+='<button type="button" data-day="tba" aria-pressed="'+(cur==="tba")+'">Sin fecha</button>';
   $("days").innerHTML=h;
   var list=SCHEDULE.filter(function(s){return cur==="tba"?!s.day:s.day===cur}).sort(function(a,b){return ky(a)<ky(b)?-1:1});
   $("dlist").innerHTML=list.length?list.map(function(s){var on=!!mine[s.id];
