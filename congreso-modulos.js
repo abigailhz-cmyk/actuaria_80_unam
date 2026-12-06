@@ -94,14 +94,9 @@ mod(1, function () {
 mod(2, function () {
 
 /* ###################################################################
-   ###                                                             ###
-   ###      R E E M P L A Z A   P O R   E L   E N L A C E          ###
-   ###                                                             ###
-   ###   BORRA LAS PALABRAS "REEMPLAZA POR EL ENLACE" (SIN BORRAR  ###
-   ###   LAS COMILLAS) Y PEGA EL ENLACE CSV DE TU HOJA.            ###
-   ###                                                             ###
+   ###       E N L A C E    H O R A R I O                          ###
    ################################################################### */
-  var HOJA_CSV = "REEMPLAZA POR EL ENLACE";
+  var HOJA_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRcEdXE5rkhh3GdfYw0CDi2BpSIbRUY1mVdfNnew27u1e8qTnwizuqKpCRsvpGZ3bb6p2Bi8X0sQt1m/pub?gid=0&single=true&output=csv";
 
   if (typeof SCHEDULE === "undefined") return;
   var ORIG = SCHEDULE.slice(), KC = "act80-hoja-cache", ultimo = 0;
