@@ -301,6 +301,6 @@ document.getElementById("share").addEventListener("click",async function(){
     await navigator.clipboard.writeText(text+" "+location.href);toast("Enlace copiado");
   }catch(e){if(e&&e.name!=="AbortError")toast("No se pudo compartir; copia el enlace de la barra")}
 });
-</script>
+<script src="congreso-modulos.js"></script>
 </body>
 </html>
