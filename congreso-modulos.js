@@ -23,10 +23,11 @@ function $(i) { return document.getElementById(i); }
    ===================================================================== */
 var CFG = {
   CREDENCIAL: "credencial.html",          /* PÁGINA DE LA CREDENCIAL (MISMA CARPETA) */
-  IMG_BASALTO: "basalto.png",             /* FOTO DE BASALTO (OPCIONAL: SI NO EXISTE, USA UN DIBUJO) */
-  IMG_BASALTO_GAFAS: "basalto-lentes.png" /* BASALTO CON LENTES, PARA EL RECORRIDO (OPCIONAL) */
+  BASALTO_JS: "basalto.js",               /* MUÑECO INTERACTIVO CON SUS 13 POSES */
+  IMG_BASALTO: "basalto.png",             /* SOLO PARA EL RESPALDO (OPCIONAL) */
+  IMG_BASALTO_GAFAS: "basalto-lentes.png" /* SOLO PARA EL RESPALDO (OPCIONAL) */
 };
-
+   
 /* =====================================================================
    MÓDULO 1 · ESTILOS
    ===================================================================== */
@@ -43,41 +44,7 @@ mod(1, function () {
 .cred p{color:#cfd6e4;font-size:.95rem;line-height:1.45;margin:0 0 16px}
 .cred a{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;border-radius:999px;padding:14px 28px;text-decoration:none}
 /* --- AVISO: SUBIDO PARA QUE BASALTO NO LO TAPE --- */
-#toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
-/* --- BASALTO: MASCOTA --- */
-#bas{position:fixed;left:0;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:108px;height:134px;z-index:40;touch-action:none;cursor:grab;will-change:transform;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-#bas .in{position:relative;width:100%;height:100%;transform-origin:50% 100%;animation:bsbr 3s ease-in-out infinite}
-@keyframes bsbr{50%{transform:scaleY(1.025) scaleX(.99)}}
-#bas .m,#bas .fb{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
-#bas .fb{display:none}#bas.nofoto .fb{display:block}#bas.nofoto .m{display:none}
-#bas .gl,#bas .gafas{opacity:0;transition:opacity .2s}#bas.gg .gl,#bas.gg .gafas{opacity:1}
-#bas[data-s=walk] .in{--ln:5deg;animation:bswd .42s ease-in-out infinite}#bas[data-d=l][data-s=walk] .in{--ln:-5deg}
-@keyframes bswd{0%,100%{transform:translateY(0) rotate(calc(var(--ln) - 5deg))}50%{transform:translateY(-7px) rotate(calc(var(--ln) + 5deg))}}
-#bas[data-s=climb] .in{animation:bscb .5s ease-in-out infinite}@keyframes bscb{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-6px)}}
-#bas[data-s=wave] .in{animation:bswv .5s ease-in-out infinite}@keyframes bswv{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scale(1.06)}}
-#bas[data-s=jump] .in{animation:bsjp .6s}@keyframes bsjp{0%{transform:scale(1.1,.9)}40%{transform:translateY(-44px) scale(.95,1.08)}100%{transform:none}}
-#bas[data-s=fall] .in{transform-origin:50% 50%;animation:bstb .7s linear infinite}@keyframes bstb{to{transform:rotate(360deg)}}
-#bas[data-s=dizzy] .in{animation:bsdz .5s ease-in-out infinite}@keyframes bsdz{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
-#bas[data-s=drag] .in{transform-origin:50% 6%;animation:bssw .5s ease-in-out infinite alternate}@keyframes bssw{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
-#bas[data-s=sleep] .in{animation:none;transform:rotate(-14deg) translateY(8px);filter:brightness(.85)}
-#bas .st,#bas .zz{position:absolute;display:none;font:800 16px Inter,sans-serif;pointer-events:none}
-#bas .st{left:50%;top:-4px;width:70px;margin-left:-35px;text-align:center;color:#C9A24B;letter-spacing:6px;animation:bsor 1s ease-in-out infinite}@keyframes bsor{0%,100%{transform:translateX(-12px)}50%{transform:translateX(12px)}}
-#bas .zz{right:-2px;top:-6px;color:#00B5B8;font-size:18px;animation:bszz 2s ease-in-out infinite}@keyframes bszz{50%{transform:translateY(-8px)}}
-#bas[data-s=dizzy] .st,#bas[data-s=sleep] .zz{display:block}
-@media (prefers-reduced-motion:reduce){#bas .in,#bas .st,#bas .zz{animation:none!important}}
-/* --- BASALTO: GLOBO DE DIÁLOGO Y CHAT --- */
-#basb{position:fixed;z-index:41;max-width:190px;background:#fff;color:#0B1F44;border:2px solid #C9A24B;border-radius:14px;padding:9px 12px;font:600 .85rem/1.35 Inter,system-ui,sans-serif;box-shadow:0 6px 18px rgba(11,31,68,.25);display:none;cursor:pointer}
-#basp{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:480px;margin:0 auto;height:min(68vh,520px);z-index:50;background:#F5F2E9;border:2px solid #C9A24B;border-radius:18px;box-shadow:0 12px 40px rgba(11,31,68,.4);display:none;flex-direction:column;overflow:hidden;font-family:Inter,system-ui,sans-serif}
-#basp .h{background:#0B1F44;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
-#basp .h button{background:none;border:0;color:#fff;font-size:1.4rem;padding:0 6px;cursor:pointer}
-#basm{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-#basm div{max-width:88%;padding:9px 12px;border-radius:14px;font-size:.92rem;line-height:1.4;white-space:pre-line}
-#basm .b{background:#fff;color:#0B1F44;align-self:flex-start}#basm .u{background:#0B1F44;color:#fff;align-self:flex-end}
-#basc{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px}
-#basc button{flex:0 0 auto;background:#fff;border:1.5px solid rgba(11,31,68,.25);color:#0B1F44;border-radius:999px;padding:7px 12px;font:600 .8rem Inter,sans-serif;cursor:pointer}
-#basf{display:flex;gap:8px;padding:0 12px 12px}
-#basf input{flex:1;font:inherit;padding:11px 12px;border:1.5px solid rgba(11,31,68,.25);border-radius:12px;min-width:0}
-#basf button{background:#C9A24B;color:#0B1F44;border:0;border-radius:12px;font-weight:700;padding:0 16px;cursor:pointer}`;
+#toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}`;
   var st = document.createElement("style");
   st.id = "act80-css";
   st.textContent = css;
@@ -329,201 +296,256 @@ mod(5, function () {
 });
 
 /* =====================================================================
-   MÓDULO 6 · MASCOTA BASALTO
+   MÓDULO 6 · MASCOTA BASALTO (CARGA basalto.js CON RESPALDO AUTOMÁTICO)
    - USA EL MISMO HORARIO (SCHEDULE) QUE LA PÁGINA Y LA HOJA DE CÁLCULO
-   - SI NO ESTÁN basalto.png / basalto-lentes.png, SE DIBUJA SOLO
+   - SI basalto.js NO CARGA O FALLA, ACTIVA EL DIBUJO DE RESPALDO
    ===================================================================== */
 mod(6, function () {
-var BW = 108, BH = 134, W = innerWidth, H = innerHeight, x = Math.max(0, W - BW - 12), y = 0, vy = 0, mode = "idle", tx = 0, landed = null, pend = false, actT = 0;
-var lastAct = Date.now(), bt = null, tourI = -1, hlEl = null, dr = null, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-var START = new Date("2027-02-08T09:00:00-06:00");
+  var respaldoActivo = false;
 
-/* --- DIBUJO DE RESPALDO (SI FALTAN LAS FOTOS) --- */
-var SVG = '<svg class="fb" viewBox="0 0 108 134" aria-hidden="true">'
-+ '<path d="M72 114C106 110 110 72 88 62" fill="none" stroke="#8a8f98" stroke-width="15" stroke-linecap="round"/>'
-+ '<path d="M72 114C106 110 110 72 88 62" fill="none" stroke="#2b2f3a" stroke-width="15" stroke-dasharray="5 10"/>'
-+ '<ellipse cx="54" cy="106" rx="27" ry="24" fill="#8a8f98"/><ellipse cx="54" cy="111" rx="16" ry="16" fill="#e9e4d6"/>'
-+ '<ellipse cx="40" cy="127" rx="11" ry="5" fill="#2b2f3a"/><ellipse cx="68" cy="127" rx="11" ry="5" fill="#2b2f3a"/>'
-+ '<circle cx="27" cy="36" r="13" fill="#8a8f98"/><circle cx="81" cy="36" r="13" fill="#8a8f98"/><circle cx="27" cy="37" r="7" fill="#e8b4ad"/><circle cx="81" cy="37" r="7" fill="#e8b4ad"/>'
-+ '<ellipse cx="54" cy="60" rx="34" ry="30" fill="#8a8f98"/><path d="M24 56Q54 38 84 56Q80 74 54 72Q28 74 24 56Z" fill="#2b2f3a"/>'
-+ '<circle cx="41" cy="58" r="8" fill="#fff"/><circle cx="67" cy="58" r="8" fill="#fff"/><circle cx="42" cy="59" r="4" fill="#0B1F44"/><circle cx="66" cy="59" r="4" fill="#0B1F44"/>'
-+ '<circle cx="43.5" cy="57.5" r="1.4" fill="#fff"/><circle cx="67.5" cy="57.5" r="1.4" fill="#fff"/>'
-+ '<ellipse cx="54" cy="75" rx="14" ry="9" fill="#e9e4d6"/><ellipse cx="54" cy="70" rx="4.5" ry="3.2" fill="#2b2f3a"/><path d="M48 77Q54 83 60 77" fill="none" stroke="#2b2f3a" stroke-width="2" stroke-linecap="round"/>'
-+ '<path d="M43 90L54 95L43 100ZM65 90L54 95L65 100Z" fill="#C9A24B"/><circle cx="54" cy="95" r="3" fill="#C9A24B"/>'
-+ '<g class="gafas" fill="none" stroke="#0B1F44" stroke-width="3"><circle cx="41" cy="58" r="11"/><circle cx="67" cy="58" r="11"/><path d="M52 58h4"/></g></svg>';
+  function iniciarRespaldo() {
+    if (respaldoActivo || window.__basalto || document.getElementById("bas")) return;
+    respaldoActivo = true;
+    window.__basalto = 1;
 
-/* --- ELEMENTOS: MASCOTA, GLOBO Y PANEL DE CHAT --- */
-var c = document.createElement("div");
-c.id = "bas"; c.dataset.s = "idle"; c.dataset.d = "r"; c.tabIndex = 0; c.setAttribute("role", "button");
-c.setAttribute("aria-label", "Basalto, tu guía del congreso. Tócalo para preguntarle algo.");
-c.innerHTML = '<div class="in">' + SVG + '<img class="m" alt="" draggable="false" src="' + CFG.IMG_BASALTO + '"><img class="m gl" alt="" draggable="false" src="' + CFG.IMG_BASALTO_GAFAS + '"><div class="st">★✦★</div><div class="zz">z z</div></div>';
-document.body.appendChild(c);
-var im = c.querySelectorAll("img.m");
-im[0].onerror = function () { c.classList.add("nofoto"); };
-im[1].onerror = function () { this.style.display = "none"; };
-var bub = document.createElement("div"); bub.id = "basb"; document.body.appendChild(bub);
-var cp = document.createElement("div"); cp.id = "basp";
-cp.innerHTML = '<div class="h"><span>Basalto · tu guía</span><button type="button" id="basq" aria-label="Cerrar">×</button></div><div id="basm"></div><div id="basc"></div><form id="basf"><input id="basi" placeholder="Pregúntame algo…" autocomplete="off" maxlength="80"><button>Enviar</button></form>';
-document.body.appendChild(cp);
+    /* ESTILOS DEL RESPALDO (SOLO SE INYECTAN SI SE NECESITAN) */
+    if (!document.getElementById("act80-bas-fb-css")) {
+      var stFb = document.createElement("style");
+      stFb.id = "act80-bas-fb-css";
+      stFb.textContent = `
+#bas{position:fixed;left:0;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:108px;height:134px;z-index:40;touch-action:none;cursor:grab;will-change:transform;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#bas .in{position:relative;width:100%;height:100%;transform-origin:50% 100%;animation:bsbr 3s ease-in-out infinite}
+@keyframes bsbr{50%{transform:scaleY(1.025) scaleX(.99)}}
+#bas .m,#bas .fb{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+#bas .fb{display:none}#bas.nofoto .fb{display:block}#bas.nofoto .m{display:none}
+#bas .gl,#bas .gafas{opacity:0;transition:opacity .2s}#bas.gg .gl,#bas.gg .gafas{opacity:1}
+#bas[data-s=walk] .in{--ln:5deg;animation:bswd .42s ease-in-out infinite}#bas[data-d=l][data-s=walk] .in{--ln:-5deg}
+@keyframes bswd{0%,100%{transform:translateY(0) rotate(calc(var(--ln) - 5deg))}50%{transform:translateY(-7px) rotate(calc(var(--ln) + 5deg))}}
+#bas[data-s=climb] .in{animation:bscb .5s ease-in-out infinite}@keyframes bscb{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-6px)}}
+#bas[data-s=wave] .in{animation:bswv .5s ease-in-out infinite}@keyframes bswv{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scale(1.06)}}
+#bas[data-s=jump] .in{animation:bsjp .6s}@keyframes bsjp{0%{transform:scale(1.1,.9)}40%{transform:translateY(-44px) scale(.95,1.08)}100%{transform:none}}
+#bas[data-s=fall] .in{transform-origin:50% 50%;animation:bstb .7s linear infinite}@keyframes bstb{to{transform:rotate(360deg)}}
+#bas[data-s=dizzy] .in{animation:bsdz .5s ease-in-out infinite}@keyframes bsdz{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+#bas[data-s=drag] .in{transform-origin:50% 6%;animation:bssw .5s ease-in-out infinite alternate}@keyframes bssw{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+#bas[data-s=sleep] .in{animation:none;transform:rotate(-14deg) translateY(8px);filter:brightness(.85)}
+#bas .st,#bas .zz{position:absolute;display:none;font:800 16px Inter,sans-serif;pointer-events:none}
+#bas .st{left:50%;top:-4px;width:70px;margin-left:-35px;text-align:center;color:#C9A24B;letter-spacing:6px;animation:bsor 1s ease-in-out infinite}@keyframes bsor{0%,100%{transform:translateX(-12px)}50%{transform:translateX(12px)}}
+#bas .zz{right:-2px;top:-6px;color:#00B5B8;font-size:18px;animation:bszz 2s ease-in-out infinite}@keyframes bszz{50%{transform:translateY(-8px)}}
+#bas[data-s=dizzy] .st,#bas[data-s=sleep] .zz{display:block}
+@media (prefers-reduced-motion:reduce){#bas .in,#bas .st,#bas .zz{animation:none!important}}
+#basb{position:fixed;z-index:41;max-width:190px;background:#fff;color:#0B1F44;border:2px solid #C9A24B;border-radius:14px;padding:9px 12px;font:600 .85rem/1.35 Inter,system-ui,sans-serif;box-shadow:0 6px 18px rgba(11,31,68,.25);display:none;cursor:pointer}
+#basp{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:480px;margin:0 auto;height:min(68vh,520px);z-index:50;background:#F5F2E9;border:2px solid #C9A24B;border-radius:18px;box-shadow:0 12px 40px rgba(11,31,68,.4);display:none;flex-direction:column;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+#basp .h{background:#0B1F44;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+#basp .h button{background:none;border:0;color:#fff;font-size:1.4rem;padding:0 6px;cursor:pointer}
+#basm{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+#basm div{max-width:88%;padding:9px 12px;border-radius:14px;font-size:.92rem;line-height:1.4;white-space:pre-line}
+#basm .b{background:#fff;color:#0B1F44;align-self:flex-start}#basm .u{background:#0B1F44;color:#fff;align-self:flex-end}
+#basc{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px}
+#basc button{flex:0 0 auto;background:#fff;border:1.5px solid rgba(11,31,68,.25);color:#0B1F44;border-radius:999px;padding:7px 12px;font:600 .8rem Inter,sans-serif;cursor:pointer}
+#basf{display:flex;gap:8px;padding:0 12px 12px}
+#basf input{flex:1;font:inherit;padding:11px 12px;border:1.5px solid rgba(11,31,68,.25);border-radius:12px;min-width:0}
+#basf button{background:#C9A24B;color:#0B1F44;border:0;border-radius:12px;font-weight:700;padding:0 16px;cursor:pointer}`;
+      document.head.appendChild(stFb);
+    }
 
-/* --- MOVIMIENTO Y ANIMACIONES --- */
-function S(s) { c.dataset.s = s; }
-function put() { c.style.transform = "translate(" + x + "px," + (-y) + "px)"; if (bub.style.display === "block") { bub.style.left = Math.max(8, Math.min(W - 198, x - 40)) + "px"; bub.style.bottom = (y + BH + 16) + "px"; } }
-function say(t, ms) { bub.textContent = t; bub.style.display = "block"; clearTimeout(bt); if (ms !== 0) bt = setTimeout(function () { bub.style.display = "none"; }, ms || 3800); put(); }
-function hush() { bub.style.display = "none"; clearTimeout(bt); }
-function after(ms, f) { setTimeout(f, ms); }
-function idle() { mode = "idle"; S("idle"); }
-function act(s, ms) { var k = ++actT; mode = "act"; S(s); after(ms, function () { if (mode === "act" && k === actT) idle(); }); }
-function walkTo(t) { tx = Math.max(0, Math.min(W - BW, t)); c.dataset.d = tx > x ? "r" : "l"; mode = "walk"; S("walk"); }
-function dropFrom(h, f) { y = h; vy = 0; mode = "fall"; S("fall"); landed = f || null; }
-function dizzy(ms) { var k = ++actT; mode = "dizzy"; S("dizzy"); say("Uuuf… me mareé 😵‍💫", ms); after(ms, function () { if (mode === "dizzy" && k === actT) idle(); }); }
-var last = performance.now();
-function tick(t) {
-  var dt = Math.min(.05, (t - last) / 1000); last = t;
-  if (mode === "walk") { var d = tx - x, s = 70 * dt; if (Math.abs(d) <= s) { x = tx; idle(); if (pend) { pend = false; mode = "climb"; S("climb"); } } else x += (d > 0 ? 1 : -1) * s; }
-  else if (mode === "climb") { y += 55 * dt; if (y >= H * .4) { y = H * .4; mode = "act"; S("wave"); after(1200, function () { if (mode === "act") dropFrom(y); }); } }
-  else if (mode === "fall") { vy += 1800 * dt; y -= vy * dt; if (y <= 0) { y = 0; if (vy > 350) vy = -vy * .3; else { vy = 0; var f = landed; landed = null; if (f) f(); else idle(); } } }
-  put(); requestAnimationFrame(tick);
-}
-requestAnimationFrame(tick);
+    var BW = 108, BH = 134, W = innerWidth, H = innerHeight, x = Math.max(0, W - BW - 12), y = 0, vy = 0, mode = "idle", tx = 0, landed = null, pend = false, actT = 0;
+    var lastAct = Date.now(), bt = null, tourI = -1, hlEl = null, dr = null, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var START = new Date("2027-02-08T09:00:00-06:00");
 
-/* --- VIDA PROPIA: CAMINA, SALUDA, SALTA, SE DUERME --- */
-var tips = ["¿Ya armaste tu horario? 📅", "Psst… toca el centro del anillo ✨", "Actuaría nació en la UNAM en 1947.", "Tócame y te ayudo a encontrar cualquier sesión.", "Descarga tu horario como imagen y presúmelo 😎"];
-function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
-function think() {
-  after(3500 + Math.random() * 3500, function () {
-    if (cp.style.display !== "flex" && tourI < 0 && !dr && mode === "idle") {
-      if (Date.now() - lastAct > 25000) { mode = "sleep"; S("sleep"); say("Zzz…", 2000); }
-      else if (calm) { if (Math.random() < .3) say(pick(tips)); }
-      else {
-        var r = Math.random();
-        if (r < .35) walkTo(Math.random() * (W - BW));
-        else if (r < .5) act("wave", 1800);
-        else if (r < .7) { act("jump", 600); say(pick(tips)); }
-        else if (r < .8) { walkTo(W - BW); pend = true; }
-        else say(pick(tips));
-      }
+    var SVG = '<svg class="fb" viewBox="0 0 108 134" aria-hidden="true">'
+      + '<path d="M72 114C106 110 110 72 88 62" fill="none" stroke="#8a8f98" stroke-width="15" stroke-linecap="round"/>'
+      + '<path d="M72 114C106 110 110 72 88 62" fill="none" stroke="#2b2f3a" stroke-width="15" stroke-dasharray="5 10"/>'
+      + '<ellipse cx="54" cy="106" rx="27" ry="24" fill="#8a8f98"/><ellipse cx="54" cy="111" rx="16" ry="16" fill="#e9e4d6"/>'
+      + '<ellipse cx="40" cy="127" rx="11" ry="5" fill="#2b2f3a"/><ellipse cx="68" cy="127" rx="11" ry="5" fill="#2b2f3a"/>'
+      + '<circle cx="27" cy="36" r="13" fill="#8a8f98"/><circle cx="81" cy="36" r="13" fill="#8a8f98"/><circle cx="27" cy="37" r="7" fill="#e8b4ad"/><circle cx="81" cy="37" r="7" fill="#e8b4ad"/>'
+      + '<ellipse cx="54" cy="60" rx="34" ry="30" fill="#8a8f98"/><path d="M24 56Q54 38 84 56Q80 74 54 72Q28 74 24 56Z" fill="#2b2f3a"/>'
+      + '<circle cx="41" cy="58" r="8" fill="#fff"/><circle cx="67" cy="58" r="8" fill="#fff"/><circle cx="42" cy="59" r="4" fill="#0B1F44"/><circle cx="66" cy="59" r="4" fill="#0B1F44"/>'
+      + '<circle cx="43.5" cy="57.5" r="1.4" fill="#fff"/><circle cx="67.5" cy="57.5" r="1.4" fill="#fff"/>'
+      + '<ellipse cx="54" cy="75" rx="14" ry="9" fill="#e9e4d6"/><ellipse cx="54" cy="70" rx="4.5" ry="3.2" fill="#2b2f3a"/><path d="M48 77Q54 83 60 77" fill="none" stroke="#2b2f3a" stroke-width="2" stroke-linecap="round"/>'
+      + '<path d="M43 90L54 95L43 100ZM65 90L54 95L65 100Z" fill="#C9A24B"/><circle cx="54" cy="95" r="3" fill="#C9A24B"/>'
+      + '<g class="gafas" fill="none" stroke="#0B1F44" stroke-width="3"><circle cx="41" cy="58" r="11"/><circle cx="67" cy="58" r="11"/><path d="M52 58h4"/></g></svg>';
+
+    var c = document.createElement("div");
+    c.id = "bas"; c.dataset.s = "idle"; c.dataset.d = "r"; c.tabIndex = 0; c.setAttribute("role", "button");
+    c.setAttribute("aria-label", "Basalto, tu guía del congreso. Tócalo para preguntarle algo.");
+    c.innerHTML = '<div class="in">' + SVG + '<img class="m" alt="" draggable="false" src="' + CFG.IMG_BASALTO + '"><img class="m gl" alt="" draggable="false" src="' + CFG.IMG_BASALTO_GAFAS + '"><div class="st">★✦★</div><div class="zz">z z</div></div>';
+    document.body.appendChild(c);
+    var im = c.querySelectorAll("img.m");
+    im[0].onerror = function () { c.classList.add("nofoto"); };
+    im[1].onerror = function () { this.style.display = "none"; };
+    var bub = document.createElement("div"); bub.id = "basb"; document.body.appendChild(bub);
+    var cp = document.createElement("div"); cp.id = "basp";
+    cp.innerHTML = '<div class="h"><span>Basalto · tu guía</span><button type="button" id="basq" aria-label="Cerrar">×</button></div><div id="basm"></div><div id="basc"></div><form id="basf"><input id="basi" placeholder="Pregúntame algo…" autocomplete="off" maxlength="80"><button>Enviar</button></form>';
+    document.body.appendChild(cp);
+
+    function S(s) { c.dataset.s = s; }
+    function put() { c.style.transform = "translate(" + x + "px," + (-y) + "px)"; if (bub.style.display === "block") { bub.style.left = Math.max(8, Math.min(W - 198, x - 40)) + "px"; bub.style.bottom = (y + BH + 16) + "px"; } }
+    function say(t, ms) { bub.textContent = t; bub.style.display = "block"; clearTimeout(bt); if (ms !== 0) bt = setTimeout(function () { bub.style.display = "none"; }, ms || 3800); put(); }
+    function hush() { bub.style.display = "none"; clearTimeout(bt); }
+    function after(ms, f) { setTimeout(f, ms); }
+    function idle() { mode = "idle"; S("idle"); }
+    function act(s, ms) { var k = ++actT; mode = "act"; S(s); after(ms, function () { if (mode === "act" && k === actT) idle(); }); }
+    function walkTo(t) { tx = Math.max(0, Math.min(W - BW, t)); c.dataset.d = tx > x ? "r" : "l"; mode = "walk"; S("walk"); }
+    function dropFrom(h, f) { y = h; vy = 0; mode = "fall"; S("fall"); landed = f || null; }
+    function dizzy(ms) { var k = ++actT; mode = "dizzy"; S("dizzy"); say("Uuuf… me mareé 😵‍💫", ms); after(ms, function () { if (mode === "dizzy" && k === actT) idle(); }); }
+    var last = performance.now();
+    function tick(t) {
+      var dt = Math.min(.05, (t - last) / 1000); last = t;
+      if (mode === "walk") { var d = tx - x, s = 70 * dt; if (Math.abs(d) <= s) { x = tx; idle(); if (pend) { pend = false; mode = "climb"; S("climb"); } } else x += (d > 0 ? 1 : -1) * s; }
+      else if (mode === "climb") { y += 55 * dt; if (y >= H * .4) { y = H * .4; mode = "act"; S("wave"); after(1200, function () { if (mode === "act") dropFrom(y); }); } }
+      else if (mode === "fall") { vy += 1800 * dt; y -= vy * dt; if (y <= 0) { y = 0; if (vy > 350) vy = -vy * .3; else { vy = 0; var f = landed; landed = null; if (f) f(); else idle(); } } }
+      put(); requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    var tips = ["¿Ya armaste tu horario? 📅", "Psst… toca el centro del anillo ✨", "Actuaría nació en la UNAM en 1947.", "Tócame y te ayudo a encontrar cualquier sesión.", "Descarga tu horario como imagen y presúmelo 😎"];
+    function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+    function think() {
+      after(3500 + Math.random() * 3500, function () {
+        if (cp.style.display !== "flex" && tourI < 0 && !dr && mode === "idle") {
+          if (Date.now() - lastAct > 25000) { mode = "sleep"; S("sleep"); say("Zzz…", 2000); }
+          else if (calm) { if (Math.random() < .3) say(pick(tips)); }
+          else {
+            var r = Math.random();
+            if (r < .35) walkTo(Math.random() * (W - BW));
+            else if (r < .5) act("wave", 1800);
+            else if (r < .7) { act("jump", 600); say(pick(tips)); }
+            else if (r < .8) { walkTo(W - BW); pend = true; }
+            else say(pick(tips));
+          }
+        }
+        think();
+      });
     }
     think();
-  });
-}
-think();
-function wake() { lastAct = Date.now(); if (mode === "sleep") act("jump", 600); }
-addEventListener("scroll", wake, { passive: true });
-addEventListener("pointerdown", wake, { passive: true });
-addEventListener("resize", function () { W = innerWidth; H = innerHeight; x = Math.min(x, Math.max(0, W - BW)); });
+    function wake() { lastAct = Date.now(); if (mode === "sleep") act("jump", 600); }
+    addEventListener("scroll", wake, { passive: true });
+    addEventListener("pointerdown", wake, { passive: true });
+    addEventListener("resize", function () { W = innerWidth; H = innerHeight; x = Math.min(x, Math.max(0, W - BW)); });
 
-/* --- TOCAR = ABRIR CHAT · ARRASTRAR = CARGARLO Y SOLTARLO --- */
-c.addEventListener("pointerdown", function (e) { dr = { px: e.clientX, py: e.clientY, ox: x, oy: y, m: false }; c.setPointerCapture(e.pointerId); });
-c.addEventListener("pointermove", function (e) {
-  if (!dr) return;
-  var dx = e.clientX - dr.px, dy = e.clientY - dr.py;
-  if (!dr.m && Math.hypot(dx, dy) > 8) { dr.m = true; mode = "drag"; S("drag"); hush(); pend = false; }
-  if (dr.m) { x = Math.max(0, Math.min(W - BW, dr.ox + dx)); y = Math.max(0, Math.min(H - BH - 16, dr.oy - dy)); }
-});
-function up(e) {
-  if (!dr) return;
-  var m = dr.m; dr = null;
-  if (m) { if (y > 0) dropFrom(y, function () { dizzy(1800); }); else idle(); }
-  else if (e.type === "pointerup") openChat();
-}
-c.addEventListener("pointerup", up); c.addEventListener("pointercancel", up);
-c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openChat(); } });
-
-/* --- CHAT: RESPONDE CON EL HORARIO REAL (SCHEDULE) --- */
-function nrm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
-function hh(t) { return String(t).replace(/^0/, ""); }
-function mx() { var p = new Date().toLocaleString("sv-SE", { timeZone: "America/Mexico_City" }); return [p.slice(0, 10), p.slice(11, 16)]; }
-function dn(d) { var r = d; if (typeof DAYS !== "undefined") DAYS.forEach(function (e) { if (e[0] === d) r = e[1] + " " + e[2] + " feb"; }); return r; }
-function hr(s) { return typeof hora === "function" ? hora(s) : (s.from || "Por confirmar"); }
-function ln(s) { return "• " + dn(s.day) + ", " + hr(s) + ": " + s.title + (s.speaker ? " — " + s.speaker : "") + (s.place ? " (" + s.place + ")" : ""); }
-function lista(a) { var o = a.slice(0, 4).map(ln).join("\n"); if (a.length > 4) o += "\n…y " + (a.length - 4) + " más en «Arma tu horario»."; return o; }
-function ses() { return (typeof SCHEDULE !== "undefined" ? SCHEDULE : []).filter(function (s) { return s.day; }).sort(function (a, b) { return (a.day + (a.from || "99")) < (b.day + (b.from || "99")) ? -1 : 1; }); }
-function dias() { return Math.ceil((START - Date.now()) / 864e5); }
-function sig() {
-  var n = mx(), d = n[0], t = n[1], cur = null, nx = null, k = dias(), o = "";
-  ses().forEach(function (s) { if (!s.from) return; if (s.day === d && s.from <= t && t < s.to) cur = s; else if (!nx && s.day + s.from > d + t) nx = s; });
-  if (k > 0) o = "El congreso empieza el 8 de febrero: faltan " + k + " días. ";
-  if (cur) o += "Ahora: " + cur.title + " (" + hr(cur) + "). ";
-  if (nx) o += "Lo que sigue: " + nx.title + " — " + dn(nx.day) + ", " + hh(nx.from) + " h" + (nx.place ? " · " + nx.place : "") + ".";
-  else if (!cur && k <= 0) o += "El congreso ya terminó. ¡Gracias por venir!";
-  return o || "Aún no tengo sesiones en el programa.";
-}
-var TIPOS = [["taller", "Taller"], ["conferenc", "Conferencia"], ["ponenc", "Conferencia"], ["feria", "Feria"], ["empleo", "Feria"], ["ceremon", "Ceremonia"]];
-var STOP = "que hay los las del con donde cuando hora sobre para una como quien hoy dia dias sesion sesiones congreso actuaria favor quiero saber alguna algun habra esta este tiene tienen".split(" ");
-function buscar(n) {
-  var w = n.split(/[^a-z0-9]+/).filter(function (x) { return x.length > 2 && STOP.indexOf(x) < 0; });
-  if (!w.length) return [];
-  return ses().map(function (s) {
-    var h = nrm([s.title, s.speaker, s.cat, s.place, s.type, s.note].join(" ").replace(/<[^>]+>/g, " ")), p = 0;
-    w.forEach(function (k) { if (h.indexOf(k) >= 0) p++; });
-    return { s: s, p: p };
-  }).filter(function (r) { return r.p > 0; }).sort(function (a, b) { return b.p - a.p; }).slice(0, 6).map(function (r) { return r.s; });
-}
-function reply(q) {
-  var n = nrm(q), i, a, r, k;
-  if (/\b(hola|buenas|hey|que tal)\b/.test(n)) return "¡Hola! 💙 Pregúntame por sesiones, ponentes, talleres o lugares. También puedo darte un recorrido.";
-  if (/gracias/.test(n)) return "¡Con gusto! Aquí sigo por si ocupas algo.";
-  if (/recorrido|tour|guia|ayuda|como funciona/.test(n)) { setTimeout(startTour, 300); return "¡Vamos! Sígueme 🐾"; }
-  if (/que sigue|ahora|siguiente|ahorita/.test(n)) return sig();
-  if (/\bhoy\b/.test(n)) { a = ses().filter(function (s) { return s.day === mx()[0]; }); return a.length ? "Hoy:\n" + lista(a) : "Hoy no tengo sesiones en el programa."; }
-  if (/cuando|fecha|faltan|falta/.test(n)) { k = dias(); return "El congreso es del 8 al 12 de febrero de 2027." + (k > 0 ? " Faltan " + k + " días." : ""); }
-  for (i = 0; i < TIPOS.length; i++) {
-    if (n.indexOf(TIPOS[i][0]) >= 0) {
-      a = ses().filter(function (s) { return s.type === TIPOS[i][1]; });
-      if (a.length) return lista(a) + (TIPOS[i][1] === "Feria" ? "\n¿Representas a una empresa? Hay un formulario en la sección de la feria (antes del 1 de febrero)." : "");
+    c.addEventListener("pointerdown", function (e) { dr = { px: e.clientX, py: e.clientY, ox: x, oy: y, m: false }; c.setPointerCapture(e.pointerId); });
+    c.addEventListener("pointermove", function (e) {
+      if (!dr) return;
+      var dx = e.clientX - dr.px, dy = e.clientY - dr.py;
+      if (!dr.m && Math.hypot(dx, dy) > 8) { dr.m = true; mode = "drag"; S("drag"); hush(); pend = false; }
+      if (dr.m) { x = Math.max(0, Math.min(W - BW, dr.ox + dx)); y = Math.max(0, Math.min(H - BH - 16, dr.oy - dy)); }
+    });
+    function up(e) {
+      if (!dr) return;
+      var m = dr.m; dr = null;
+      if (m) { if (y > 0) dropFrom(y, function () { dizzy(1800); }); else idle(); }
+      else if (e.type === "pointerup") openChat();
     }
+    c.addEventListener("pointerup", up); c.addEventListener("pointercancel", up);
+    c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openChat(); } });
+
+    function nrm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    function hh(t) { return String(t).replace(/^0/, ""); }
+    function mx() { var p = new Date().toLocaleString("sv-SE", { timeZone: "America/Mexico_City" }); return [p.slice(0, 10), p.slice(11, 16)]; }
+    function dn(d) { var r = d; if (typeof DAYS !== "undefined") DAYS.forEach(function (e) { if (e[0] === d) r = e[1] + " " + e[2] + " feb"; }); return r; }
+    function hr(s) { return typeof hora === "function" ? hora(s) : (s.from || "Por confirmar"); }
+    function ln(s) { return "• " + dn(s.day) + ", " + hr(s) + ": " + s.title + (s.speaker ? " — " + s.speaker : "") + (s.place ? " (" + s.place + ")" : ""); }
+    function lista(a) { var o = a.slice(0, 4).map(ln).join("\n"); if (a.length > 4) o += "\n…y " + (a.length - 4) + " más en «Arma tu horario»."; return o; }
+    function ses() { return (typeof SCHEDULE !== "undefined" ? SCHEDULE : []).filter(function (s) { return s.day; }).sort(function (a, b) { return (a.day + (a.from || "99")) < (b.day + (b.from || "99")) ? -1 : 1; }); }
+    function dias() { return Math.ceil((START - Date.now()) / 864e5); }
+    function sig() {
+      var n = mx(), d = n[0], t = n[1], cur = null, nx = null, k = dias(), o = "";
+      ses().forEach(function (s) { if (!s.from) return; if (s.day === d && s.from <= t && t < s.to) cur = s; else if (!nx && s.day + s.from > d + t) nx = s; });
+      if (k > 0) o = "El congreso empieza el 8 de febrero: faltan " + k + " días. ";
+      if (cur) o += "Ahora: " + cur.title + " (" + hr(cur) + "). ";
+      if (nx) o += "Lo que sigue: " + nx.title + " — " + dn(nx.day) + ", " + hh(nx.from) + " h" + (nx.place ? " · " + nx.place : "") + ".";
+      else if (!cur && k <= 0) o += "El congreso ya terminó. ¡Gracias por venir!";
+      return o || "Aún no tengo sesiones en el programa.";
+    }
+    var TIPOS = [["taller", "Taller"], ["conferenc", "Conferencia"], ["ponenc", "Conferencia"], ["feria", "Feria"], ["empleo", "Feria"], ["ceremon", "Ceremonia"]];
+    var STOP = "que hay los las del con donde cuando hora sobre para una como quien hoy dia dias sesion sesiones congreso actuaria favor quiero saber alguna algun habra esta este tiene tienen".split(" ");
+    function buscar(n) {
+      var w = n.split(/[^a-z0-9]+/).filter(function (x) { return x.length > 2 && STOP.indexOf(x) < 0; });
+      if (!w.length) return [];
+      return ses().map(function (s) {
+        var h = nrm([s.title, s.speaker, s.cat, s.place, s.type, s.note].join(" ").replace(/<[^>]+>/g, " ")), p = 0;
+        w.forEach(function (k) { if (h.indexOf(k) >= 0) p++; });
+        return { s: s, p: p };
+      }).filter(function (r) { return r.p > 0; }).sort(function (a, b) { return b.p - a.p; }).slice(0, 6).map(function (r) { return r.s; });
+    }
+    function reply(q) {
+      var n = nrm(q), i, a, r, k;
+      if (/\b(hola|buenas|hey|que tal)\b/.test(n)) return "¡Hola! 💙 Pregúntame por sesiones, ponentes, talleres o lugares. También puedo darte un recorrido.";
+      if (/gracias/.test(n)) return "¡Con gusto! Aquí sigo por si ocupas algo.";
+      if (/recorrido|tour|guia|ayuda|como funciona/.test(n)) { setTimeout(startTour, 300); return "¡Vamos! Sígueme 🐾"; }
+      if (/que sigue|ahora|siguiente|ahorita/.test(n)) return sig();
+      if (/\bhoy\b/.test(n)) { a = ses().filter(function (s) { return s.day === mx()[0]; }); return a.length ? "Hoy:\n" + lista(a) : "Hoy no tengo sesiones en el programa."; }
+      if (/cuando|fecha|faltan|falta/.test(n)) { k = dias(); return "El congreso es del 8 al 12 de febrero de 2027." + (k > 0 ? " Faltan " + k + " días." : ""); }
+      for (i = 0; i < TIPOS.length; i++) {
+        if (n.indexOf(TIPOS[i][0]) >= 0) {
+          a = ses().filter(function (s) { return s.type === TIPOS[i][1]; });
+          if (a.length) return lista(a) + (TIPOS[i][1] === "Feria" ? "\n¿Representas a una empresa? Hay un formulario en la sección de la feria (antes del 1 de febrero)." : "");
+        }
+      }
+      r = buscar(n); if (r.length) return lista(r);
+      if (/donde|lugar|sede|ubicacion|llegar|salon|direccion/.test(n)) return "Es en la Facultad de Ciencias, Ciudad Universitaria, CDMX. El salón de cada sesión aparece en el horario cuando está confirmado.";
+      if (/inscri|costo|precio|registro|boleto/.test(n)) return "La información de inscripciones aparecerá pronto, al final de la página.";
+      if (/historia|1947|80 anos|aniversario|linea/.test(n)) return "El 13 de febrero de 1947 se aprobó en la UNAM el primer plan de estudios de Actuaría. Toca el centro del anillo para ver la línea del tiempo.";
+      if (/horario|agenda|empalm/.test(n)) return "Baja a «Arma tu horario», toca Agregar en lo que quieras ver y te aviso si dos sesiones se empalman. También puedes descargarlo como imagen.";
+      if (/credencial|gafete/.test(n)) return "Cerca del final de la página está «Crear mi credencial»: subes tu foto, pones tu nombre y listo.";
+      if (/comer|comida|estacion|wifi|bano/.test(n)) return "Eso todavía no lo tengo. En cuanto el comité lo confirme, lo agrego.";
+      return "Mmm, esa no me la sé todavía 🤔 Prueba con: ¿Qué sigue?, ¿Qué hay hoy?, talleres, el nombre de un ponente o «Recorrido».";
+    }
+    var M = $("basm");
+    function add(w, t) { var d = document.createElement("div"); d.className = w; d.textContent = t; M.appendChild(d); M.scrollTop = M.scrollHeight; }
+    function ask(q) { add("u", q); after(350, function () { var a; try { a = reply(q); } catch (e) { a = "Uy, me enredé 🙈 Intenta de nuevo."; } add("b", a); }); }
+    ["¿Qué sigue?", "¿Qué hay hoy?", "Talleres", "Conferencias", "Recorrido"].forEach(function (t) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = function () { ask(t); }; $("basc").appendChild(b);
+    });
+    $("basf").onsubmit = function (e) { e.preventDefault(); var i = $("basi"), v = i.value.trim(); if (!v) return; i.value = ""; ask(v); };
+    var greeted = false;
+    function openChat() {
+      hush(); pend = false; cp.style.display = "flex"; c.style.display = "none";
+      if (!greeted) { greeted = true; add("b", "¡Hola! Soy Basalto, tu guía en el Congreso de Actuaría ✨ Pregúntame por horarios, ponentes o talleres, o toca «Recorrido» y te llevo de la mano."); }
+    }
+    function closeChat() { cp.style.display = "none"; c.style.display = "block"; act("wave", 1200); }
+    $("basq").onclick = closeChat;
+    addEventListener("keydown", function (e) { if (e.key === "Escape" && cp.style.display === "flex") closeChat(); });
+
+    var TOUR = window.CACO_TOUR || [
+      { sel: "#cdbox", t: "Aquí corre la cuenta regresiva hasta el 8 de febrero." },
+      { sel: "#ring", t: "Toca cada parte del anillo para ver horarios. Y si tocas el centro, viajas por 80 años de historia de Actuaría." },
+      { sel: "#sch", t: "Aquí armas tu horario. Te aviso si dos sesiones se empalman." },
+      { sel: "#imgsch", t: "Con este botón descargas tu horario como imagen para tus historias." },
+      { sel: "#credbox", t: "Aquí creas tu credencial con tu foto y tu nombre." },
+      { sel: "#share", t: "Y aquí compartes el congreso con tus compañeros." }];
+    function clearHl() { if (hlEl) { hlEl.style.outline = ""; hlEl.style.outlineOffset = ""; hlEl = null; } }
+    function visible(e) { return !!(e && (e.offsetWidth || e.offsetHeight || e.getClientRects().length)); }
+    function startTour() { closeChat(); c.classList.add("gg"); tourI = -1; stepTour(); }
+    function stepTour() {
+      clearHl(); tourI++;
+      var el = null;
+      while (tourI < TOUR.length) { el = document.querySelector(TOUR[tourI].sel); if (visible(el)) break; tourI++; }
+      if (tourI >= TOUR.length) { tourI = -1; c.classList.remove("gg"); act("jump", 600); say("¡Eso es todo! Tócame si necesitas algo más 💙", 3500); return; }
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.style.outline = "3px solid #00B5B8"; el.style.outlineOffset = "6px"; hlEl = el;
+      act("wave", 1500); say(TOUR[tourI].t + " (toca aquí para seguir)", 0);
+    }
+    bub.onclick = function () { if (tourI >= 0) stepTour(); else hush(); };
+
+    put();
+    after(1200, function () { say("¡Hola! Soy Basalto, tu guía del congreso 💙 Tócame y te ayudo.", 4500); act("wave", 1800); });
   }
-  r = buscar(n); if (r.length) return lista(r);
-  if (/donde|lugar|sede|ubicacion|llegar|salon|direccion/.test(n)) return "Es en la Facultad de Ciencias, Ciudad Universitaria, CDMX. El salón de cada sesión aparece en el horario cuando está confirmado.";
-  if (/inscri|costo|precio|registro|boleto/.test(n)) return "La información de inscripciones aparecerá pronto, al final de la página.";
-  if (/historia|1947|80 anos|aniversario|linea/.test(n)) return "El 13 de febrero de 1947 se aprobó en la UNAM el primer plan de estudios de Actuaría. Toca el centro del anillo para ver la línea del tiempo.";
-  if (/horario|agenda|empalm/.test(n)) return "Baja a «Arma tu horario», toca Agregar en lo que quieras ver y te aviso si dos sesiones se empalman. También puedes descargarlo como imagen.";
-  if (/credencial|gafete/.test(n)) return "Cerca del final de la página está «Crear mi credencial»: subes tu foto, pones tu nombre y listo.";
-  if (/comer|comida|estacion|wifi|bano/.test(n)) return "Eso todavía no lo tengo. En cuanto el comité lo confirme, lo agrego.";
-  return "Mmm, esa no me la sé todavía 🤔 Prueba con: ¿Qué sigue?, ¿Qué hay hoy?, talleres, el nombre de un ponente o «Recorrido».";
-}
-var M = $("basm");
-function add(w, t) { var d = document.createElement("div"); d.className = w; d.textContent = t; M.appendChild(d); M.scrollTop = M.scrollHeight; }
-function ask(q) { add("u", q); after(350, function () { var a; try { a = reply(q); } catch (e) { a = "Uy, me enredé 🙈 Intenta de nuevo."; } add("b", a); }); }
-["¿Qué sigue?", "¿Qué hay hoy?", "Talleres", "Conferencias", "Recorrido"].forEach(function (t) {
-  var b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = function () { ask(t); }; $("basc").appendChild(b);
-});
-$("basf").onsubmit = function (e) { e.preventDefault(); var i = $("basi"), v = i.value.trim(); if (!v) return; i.value = ""; ask(v); };
-var greeted = false;
-function openChat() {
-  hush(); pend = false; cp.style.display = "flex"; c.style.display = "none";
-  if (!greeted) { greeted = true; add("b", "¡Hola! Soy Basalto, tu guía en el Congreso de Actuaría ✨ Pregúntame por horarios, ponentes o talleres, o toca «Recorrido» y te llevo de la mano."); }
-}
-function closeChat() { cp.style.display = "none"; c.style.display = "block"; act("wave", 1200); }
-$("basq").onclick = closeChat;
-addEventListener("keydown", function (e) { if (e.key === "Escape" && cp.style.display === "flex") closeChat(); });
 
-/* --- RECORRIDO GUIADO (RESALTA CADA PARTE DE LA PÁGINA) --- */
-var TOUR = window.CACO_TOUR || [
-  { sel: "#cdbox", t: "Aquí corre la cuenta regresiva hasta el 8 de febrero." },
-  { sel: "#ring", t: "Toca cada parte del anillo para ver horarios. Y si tocas el centro, viajas por 80 años de historia de Actuaría." },
-  { sel: "#sch", t: "Aquí armas tu horario. Te aviso si dos sesiones se empalman." },
-  { sel: "#imgsch", t: "Con este botón descargas tu horario como imagen para tus historias." },
-  { sel: "#credbox", t: "Aquí creas tu credencial con tu foto y tu nombre." },
-  { sel: "#share", t: "Y aquí compartes el congreso con tus compañeros." }];
-function clearHl() { if (hlEl) { hlEl.style.outline = ""; hlEl.style.outlineOffset = ""; hlEl = null; } }
-function visible(e) { return !!(e && (e.offsetWidth || e.offsetHeight || e.getClientRects().length)); }
-function startTour() { closeChat(); c.classList.add("gg"); tourI = -1; stepTour(); }
-function stepTour() {
-  clearHl(); tourI++;
-  var el = null;
-  while (tourI < TOUR.length) { el = document.querySelector(TOUR[tourI].sel); if (visible(el)) break; tourI++; }
-  if (tourI >= TOUR.length) { tourI = -1; c.classList.remove("gg"); act("jump", 600); say("¡Eso es todo! Tócame si necesitas algo más 💙", 3500); return; }
-  el.scrollIntoView({ behavior: "smooth", block: "center" });
-  el.style.outline = "3px solid #00B5B8"; el.style.outlineOffset = "6px"; hlEl = el;
-  act("wave", 1500); say(TOUR[tourI].t + " (toca aquí para seguir)", 0);
-}
-bub.onclick = function () { if (tourI >= 0) stepTour(); else hush(); };
+  /* INTENTA CARGAR basalto.js PRIMERO */
+  if (window.__basalto || document.querySelector("script[data-basalto]")) return;
+  var src = CFG.BASALTO_JS || "basalto.js";
+  var s = document.createElement("script");
+  s.src = src;
+  s.defer = true;
+  s.setAttribute("data-basalto", "1");
+  s.onerror = iniciarRespaldo;
+  document.body.appendChild(s);
 
-/* --- SALUDO INICIAL --- */
-put();
-after(1200, function () { say("¡Hola! Soy Basalto, tu guía del congreso 💙 Tócame y te ayudo.", 4500); act("wave", 1800); });
+  /* SEGURO EXTRA: SI EN 2.5 s NO ARRANCÓ basalto.js, ENTRA EL RESPALDO */
+  setTimeout(function () {
+    if (!window.__basalto) iniciarRespaldo();
+  }, 2500);
 });
 
 })();
