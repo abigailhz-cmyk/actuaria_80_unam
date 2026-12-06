@@ -299,8 +299,9 @@ document.getElementById("share").addEventListener("click",async function(){
   try{
     if(navigator.share){await navigator.share({title:"Congreso de Actuaría 2027",text:text,url:location.href});return}
     await navigator.clipboard.writeText(text+" "+location.href);toast("Enlace copiado");
-  }catch(e){if(e&&e.name!=="AbortError")toast("No se pudo compartir; copia el enlace de la barra")}
+}catch(e){if(e&&e.name!=="AbortError")toast("No se pudo compartir; copia el enlace de la barra")}
 });
+</script>
 <script src="congreso-modulos.js"></script>
 </body>
 </html>
