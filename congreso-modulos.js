@@ -548,4 +548,14 @@ mod(6, function () {
   }, 2500);
 });
 
+   /* =====================================================================
+   MÓDULO 7 · MAPA DE RAMOS DE INTERÉS
+   CARGA mapa-ramos.js (PUNTOS DE COLOR POR PERSONA, AGRUPADOS POR RAMO).
+   ===================================================================== */
+mod(7, function () {
+  var s = document.createElement("script");
+  s.src = "mapa-ramos.js"; s.async = true;
+  document.body.appendChild(s);
+});
+   
 })();
