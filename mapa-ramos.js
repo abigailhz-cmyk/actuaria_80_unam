@@ -25,11 +25,11 @@ function $(i) { return document.getElementById(i); }
    ###      (SON 5 DATOS; ABAJO ESTÁ EXPLICADO DE DÓNDE SALEN)      ###
    ###                                                             ###
    ################################################################### */
-var FORM_ACCION    = "REEMPLAZA POR EL ENLACE";   /* ...docs.google.com/forms/d/e/XXXX/formResponse */
-var ENTRY_ID       = "REEMPLAZA POR EL ENLACE";   /* ej. entry.1111111111  (pregunta ID) */
-var ENTRY_NOMBRE   = "REEMPLAZA POR EL ENLACE";   /* ej. entry.2222222222  (pregunta Nombre o seudónimo) */
-var ENTRY_RAMO     = "REEMPLAZA POR EL ENLACE";   /* ej. entry.3333333333  (pregunta Ramo) */
-var RESPUESTAS_CSV = "REEMPLAZA POR EL ENLACE";   /* HOJA DE RESPUESTAS PUBLICADA COMO CSV */
+var FORM_ACCION    = "https://docs.google.com/forms/d/e/1FAIpQLSf2sISY223Iomih7N9Llwtf-qVLD95Ort51gwfwV2CKrc_R0w/formResponse";
+var ENTRY_ID       = "entry.366340186";
+var ENTRY_NOMBRE   = "entry.996003154";
+var ENTRY_RAMO     = "entry.970245931";
+var RESPUESTAS_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSFINjK4929RWi-PSjCkRC14eB8PbTKO7RChMJVbvFPIc0_33265JnmKHQAPjpplh2GaV8Ab8rWbg95/pub?output=csv";   /* HOJA DE RESPUESTAS PUBLICADA COMO CSV */
 var LISTO = [FORM_ACCION, ENTRY_ID, ENTRY_NOMBRE, ENTRY_RAMO, RESPUESTAS_CSV].every(function (v) { return v && !/REEMPLAZA/i.test(v); });
 
 /* =====================================================================
