@@ -245,8 +245,9 @@ document.addEventListener("click", function (e) {
     });
   } else if (b && b.classList.contains("rm")) react("shrug", "Listo, la quité.", 1500);
   else if (b && b.id === "imgsch") { if (typeof selected === "function" && selected().length) react("cheer", "¡Tu horario está listo para presumirlo! 📸", 2200); else react("shrug", "Primero agrega alguna sesión 😉", 2200); }
-  else if (b && b.id === "credbtn") react("cheer", "¡Qué emoción, tu credencial! 💙", 1500);
-  else if (t.closest("#hub")) react("wow", "¡80 años de historia! 😮", 2200);
+  else if (b && b.classList.contains("vota")) react("cheer", "¡Ya eres parte del mapa! 📍", 1800);
+  else if (b && b.id === "credbtn") react("cheer", "¡Qué emoción, tu credencial me encanta! 💙", 1500);
+  else if (t.closest("#hub")) react("wow", "¡80 años de historia actusrial! 😮", 2200);
 }, true);
 
 /* =====================================================================
@@ -328,7 +329,7 @@ addEventListener("keydown", function (e) { if (e.key === "Escape" && cp.style.di
    ===================================================================== */
 var TOUR = window.CACO_TOUR || [
   { sel: "#cdbox", t: "Aquí corre la cuenta regresiva hasta el 8 de febrero." },
-  { sel: "#ring", t: "Toca cada parte del anillo para ver horarios. Y si tocas el centro, viajas por 80 años de historia de Actuaría." },
+  { sel: "#ring", t: "Toca cada parte del anillo para ver mas informacion. Y si tocas el centro, viajas por los 80 años de historia de Actuaría." },
   { sel: "#sch", t: "Aquí armas tu horario. Te aviso si dos sesiones se empalman." },
   { sel: "#imgsch", t: "Con este botón descargas tu horario como imagen para tus historias." },
   { sel: "#credbox", t: "Aquí creas tu credencial con tu foto y tu nombre." },
